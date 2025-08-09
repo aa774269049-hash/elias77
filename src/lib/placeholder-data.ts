@@ -1,4 +1,4 @@
-import { Code, Bot, ShoppingCart, PenTool, Megaphone, Banknote, LucideIcon } from 'lucide-react';
+import { Hammer, Wrench, Scissors, Scroll, Hand, Paintbrush, LucideIcon } from 'lucide-react';
 
 export type Job = {
   id: number;
@@ -6,7 +6,7 @@ export type Job = {
   company: string;
   logo: string;
   location: string;
-  type: 'دوام كامل' | 'دوام جزئي' | 'عن بعد';
+  type: 'دوام كامل' | 'دوام جزئي' | 'عن بعد' | 'ورشة عمل';
   salary?: string;
   postedDate: string;
   description: string;
@@ -19,49 +19,49 @@ export type JobCategory = {
 };
 
 export const jobCategories: JobCategory[] = [
-  { name: 'تكنولوجيا', icon: Code },
-  { name: 'تسويق', icon: Megaphone },
-  { name: 'تصميم', icon: PenTool },
-  { name: 'ذكاء اصطناعي', icon: Bot },
-  { name: 'مبيعات', icon: ShoppingCart },
-  { name: 'مالية', icon: Banknote },
+  { name: 'نجارة', icon: Hammer },
+  { name: 'حدادة', icon: Wrench },
+  { name: 'خياطة', icon: Scissors },
+  { name: 'فخار', icon: Scroll },
+  { name: 'صناعة يدوية', icon: Hand },
+  { name: 'رسم', icon: Paintbrush },
 ];
 
 export const featuredJobs: Job[] = [
   {
     id: 1,
-    title: 'مهندس برمجيات أول',
-    company: 'شركة تقنية ناشئة',
+    title: 'نجار أثاث',
+    company: 'ورشة الخشب الذهبي',
     logo: 'https://placehold.co/100x100.png',
-    dataAiHint: 'technology company',
+    dataAiHint: 'carpentry workshop',
     location: 'الرياض',
     type: 'دوام كامل',
-    salary: '١٥,٠٠٠ - ٢٠,٠٠٠ ريال',
+    salary: '٦,٠٠٠ - ٩,٠٠٠ ريال',
     postedDate: 'منذ يوم واحد',
-    description: 'نبحث عن مهندس برمجيات ذو خبرة للانضمام إلى فريقنا الديناميكي.',
+    description: 'نبحث عن نجار ماهر لصناعة أثاث مخصص عالي الجودة.',
   },
   {
     id: 2,
-    title: 'مصمم واجهات مستخدم',
-    company: 'استوديو الإبداع',
+    title: 'مصمم أزياء وخياط',
+    company: 'أتيليه الأناقة',
     logo: 'https://placehold.co/100x100.png',
-    dataAiHint: 'design studio',
+    dataAiHint: 'fashion studio',
     location: 'جدة',
-    type: 'عن بعد',
-    salary: '١٠,٠٠٠ - ١٤,٠٠٠ ريال',
+    type: 'دوام جزئي',
+    salary: '٥,٠٠٠ - ٧,٠٠٠ ريال',
     postedDate: 'منذ ٣ أيام',
-    description: 'فرصة للمصممين المبدعين للمساهمة في مشاريع مثيرة.',
+    description: 'فرصة لمصمم أزياء موهوب للانضمام إلى فريقنا وتنفيذ تصاميم فريدة.',
   },
   {
     id: 3,
-    title: 'مدير تسويق رقمي',
-    company: 'حلول تسويقية',
+    title: 'فنان تشكيلي (رسم)',
+    company: 'مرسم الفنون الجميلة',
     logo: 'https://placehold.co/100x100.png',
-    dataAiHint: 'marketing agency',
+    dataAiHint: 'art studio',
     location: 'الدمام',
-    type: 'دوام كامل',
+    type: 'ورشة عمل',
     postedDate: 'منذ أسبوع',
-    description: 'قيادة استراتيجيات التسويق الرقمي لعملاء متنوعين.',
+    description: 'مطلوب رسام للمشاركة في مشاريع فنية مختلفة وإنتاج لوحات أصلية.',
   },
 ];
 
@@ -69,60 +69,60 @@ export const allJobs: Job[] = [
   ...featuredJobs,
   {
     id: 4,
-    title: 'محلل بيانات',
-    company: 'بيانات كبيرة',
+    title: 'خزاف وصانع فخار',
+    company: 'بيت الطين',
     logo: 'https://placehold.co/100x100.png',
-    dataAiHint: 'data analytics',
+    dataAiHint: 'pottery workshop',
     location: 'الرياض',
     type: 'دوام كامل',
-    salary: '١٢,٠٠٠ - ١٦,٠٠٠ ريال',
+    salary: '٧,٠٠٠ - ١٠,٠٠٠ ريال',
     postedDate: 'منذ يومين',
-    description: 'تحليل مجموعات البيانات الكبيرة لتقديم رؤى قابلة للتنفيذ.',
+    description: 'تشكيل وتصميم قطع فخارية فريدة باستخدام تقنيات يدوية.',
   },
   {
     id: 5,
-    title: 'مهندس ذكاء اصطناعي',
-    company: 'مستقبل الذكاء',
+    title: 'صانع منتجات جلدية',
+    company: 'الجلد الأصيل',
     logo: 'https://placehold.co/100x100.png',
-    dataAiHint: 'AI technology',
+    dataAiHint: 'leather goods',
     location: 'عن بعد',
     type: 'عن بعد',
-    salary: '١٨,٠٠٠ - ٢٥,٠٠٠ ريال',
+    salary: 'حسب المشروع',
     postedDate: 'منذ ٤ أيام',
-    description: 'بناء وتدريب نماذج تعلم الآلة المتقدمة.',
+    description: 'تصنيع منتجات جلدية يدوية مثل الحقائب والمحافظ.',
   },
   {
     id: 6,
-    title: 'مندوب مبيعات',
-    company: 'التجارة المتنامية',
+    title: 'حداد فني',
+    company: 'ورشة الحديد المطاوع',
     logo: 'https://placehold.co/100x100.png',
-    dataAiHint: 'ecommerce company',
+    dataAiHint: 'blacksmith workshop',
     location: 'جدة',
     type: 'دوام كامل',
     postedDate: 'منذ ٥ أيام',
-    description: 'تحقيق أهداف المبيعات وتوسيع قاعدة العملاء.',
+    description: 'تشكيل الحديد لإنشاء قطع فنية وديكورات معدنية.',
   },
   {
     id: 7,
-    title: 'محاسب أول',
-    company: 'الاستقرار المالي',
+    title: 'خياطة وتطريز',
+    company: 'لمسة حرير',
     logo: 'https://placehold.co/100x100.png',
-    dataAiHint: 'financial services',
+    dataAiHint: 'embroidery shop',
     location: 'الرياض',
     type: 'دوام كامل',
-    salary: '٩,٠٠٠ - ١٢,٠٠٠ ريال',
+    salary: '٥,٠٠٠ - ٨,٠٠٠ ريال',
     postedDate: 'منذ ٦ أيام',
-    description: 'إدارة الحسابات المالية وإعداد التقارير.',
+    description: 'تنفيذ أعمال الخياطة والتطريز الدقيقة للملابس والمنسوجات.',
   },
   {
     id: 8,
-    title: 'مطور الواجهة الأمامية',
-    company: 'شركة تقنية ناشئة',
+    title: 'ورشة عمل للنجارة للمبتدئين',
+    company: 'ورشة الخشب الذهبي',
     logo: 'https://placehold.co/100x100.png',
-    dataAiHint: 'tech startup',
+    dataAiHint: 'carpentry tools',
     location: 'الرياض',
-    type: 'دوام جزئي',
+    type: 'ورشة عمل',
     postedDate: 'منذ ١٠ أيام',
-    description: 'بناء واجهات مستخدم سريعة الاستجابة وتفاعلية.',
+    description: 'ورشة عمل لتعليم أساسيات النجارة وصناعة قطعة خشبية بسيطة.',
   },
 ];
