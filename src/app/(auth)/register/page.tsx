@@ -1,11 +1,41 @@
+"use client"
+
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { auth } from "@/lib/firebase"
+import { signInWithPopup, GoogleAuthProvider } from "firebase/auth"
+import { useToast } from "@/hooks/use-toast"
 
 export default function RegisterPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleGoogleSignIn = async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      console.log(user);
+       toast({
+        title: "تم إنشاء الحساب بنجاح",
+        description: `مرحباً بك، ${user.displayName}!`,
+      });
+      router.push("/dashboard");
+    } catch (error) {
+      console.error("Error during Google sign-in:", error);
+      toast({
+        title: "حدث خطأ",
+        description: "لم نتمكن من إنشاء حسابك عبر جوجل. الرجاء المحاولة مرة أخرى.",
+        variant: "destructive",
+      });
+    }
+  };
+
   return (
     <div className="flex items-center justify-center py-12 px-4">
       <Card className="w-full max-w-md">
@@ -57,7 +87,7 @@ export default function RegisterPage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Button variant="outline">Google</Button>
+            <Button variant="outline" onClick={handleGoogleSignIn}>Google</Button>
             <Button variant="outline">LinkedIn</Button>
           </div>
           <div className="mt-6 text-center text-sm">
